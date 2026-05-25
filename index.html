@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASPA EXTREME | MVP Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for core interactions -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-black text-white antialiased font-sans" x-data="{ bookingModal: false }">
+
+    <!-- FLASH PROMOTION BANNER -->
+    <div class="bg-white text-black text-center py-2 px-4 text-xs font-black tracking-widest uppercase">
+        ⚡ MID-WEEK FLASH DEAL: GET 20% OFF ALL SINGLE EXTRA WASHES (TUE-THU)
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="border-b border-zinc-800 bg-black/90 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <span class="text-xl font-black tracking-tighter uppercase italic">
+                CASPA<span class="text-zinc-500">EXTREME</span>
+            </span>
+            <div class="hidden lg:flex gap-6 text-xs font-bold tracking-wider uppercase text-zinc-400">
+                <a href="#tracker" class="hover:text-white">Live Clock</a>
+                <a href="#proof" class="hover:text-white">The Difference</a>
+                <a href="#pricing" class="hover:text-white">Wash Packages</a>
+                <a href="#promos" class="hover:text-white">Active Promos</a>
+                <a href="#club" class="hover:text-white">Unlimited Club</a>
+                <a href="#contact" class="hover:text-white">Location & Contact</a>
+            </div>
+            <button @click="bookingModal = true" class="bg-white text-black px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-zinc-200">
+                Book Online
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="py-20 text-center px-4 max-w-3xl mx-auto space-y-6">
+        <span class="inline-block bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider text-emerald-400 uppercase">
+            ● Wash Bays Flowing Fast
+        </span>
+        <h1 class="text-4xl md:text-7xl font-black tracking-tight uppercase leading-none">
+            EXTREME CLEAN.<br>ULTIMATE SHINE.
+        </h1>
+        <p class="text-zinc-400 text-sm md:text-base max-w-lg mx-auto font-light">
+            Premium active foam formulas, deep wheel decontamination, and high-velocity water protection. High-end clean tailored for daily drivers.
+        </p>
+        <div class="flex justify-center gap-4 pt-2">
+            <button @click="bookingModal = true" class="bg-white text-black px-6 py-3 text-xs font-black uppercase tracking-wider hover:bg-zinc-200">
+                Reserve Wash Slot
+            </button>
+            <a href="#tracker" class="border border-zinc-700 px-6 py-3 text-xs font-bold uppercase tracking-wider text-center hover:border-white">
+                View Live Lines
+            </a>
+        </div>
+    </section>
+
+    <!-- DYNAMIC LIVE STATUS ENGINE -->
+    <section id="tracker" class="py-12 bg-zinc-950 border-t border-b border-zinc-900" x-data="{ mins: 8, bays: 2, status: 'No Waiting Line' }">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-1 bg-zinc-800 border border-zinc-800">
+                
+                <div class="bg-black p-6 text-center">
+                    <span class="text-[10px] uppercase font-bold text-zinc-500 tracking-widest">Estimated Wait</span>
+                    <div class="text-4xl font-black my-1"><span x-text="mins">8</span> MINS</div>
+                    <span class="text-[10px] text-zinc-600">Updated in real-time</span>
+                </div>
+
+                <div class="bg-black p-6 text-center">
+                    <span class="text-[10px] uppercase font-bold text-zinc-500 tracking-widest">Available Wash Lanes</span>
+                    <div class="text-4xl font-black my-1" x-text="`${bays} / 4`">2 / 4</div>
+                    <span class="text-[10px] text-emerald-500 uppercase font-bold" x-text="status">No Waiting Line</span>
+                </div>
+
+                <div class="bg-black p-6 text-center flex flex-col justify-center items-center">
+                    <span class="text-[10px] uppercase font-bold text-zinc-500 tracking-widest">Peak Traffic Advice</span>
+                    <div class="text-lg font-black uppercase mt-1">Excellent Time To Visit</div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-4">
+                <button @click="mins = 15; bays = 1; status = 'Moderate Traffic'" class="text-[10px] text-zinc-600 hover:text-zinc-400 underline mr-4">Simulate Rush Hour</button>
+                <button @click="mins = 4; bays = 3; status = 'Clear Bays Open'" class="text-[10px] text-zinc-600 hover:text-zinc-400 underline">Simulate Clear Line</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE BEFORE/AFTER CONTAINER -->
+    <section id="proof" class="py-16 max-w-4xl mx-auto px-4">
+        <div class="text-center mb-8">
+            <h2 class="text-2xl font-black uppercase tracking-wide">The Extreme Difference</h2>
+            <p class="text-zinc-500 text-xs mt-1">Drag the bar interface box handle to test paint transformation metrics</p>
+        </div>
+
+        <div class="relative w-full h-64 border border-zinc-800 select-none overflow-hidden" x-data="{ position: 50 }">
+            <div class="absolute inset-0 bg-zinc-900 flex items-center justify-center">
+                <div class="text-center">
+                    <div class="text-5xl font-black text-white tracking-widest opacity-80">SHOWROOM MIRROR SHINE</div>
+                    <p class="text-zinc-500 text-xs uppercase mt-1">Ceramic Nano Coating Wax Active</p>
+                </div>
+            </div>
+
+            <div class="absolute inset-0 bg-zinc-950 flex items-center justify-center overflow-hidden border-r-2 border-white" :style="`width: ${position}%`">
+                <div class="text-center min-w-[800px]">
+                    <div class="text-5xl font-black text-zinc-700 tracking-widest uppercase">MUD SOIL GRIME FILM</div>
+                    <p class="text-zinc-600 text-xs uppercase mt-1">Road Dirt Layer Film</p>
+                </div>
+            </div>
+
+            <input type="range" min="0" max="100" x-model="position" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20">
+        </div>
+    </section>
+
+    <!-- CORE MENUS AND TIERS -->
+    <section id="pricing" class="py-16 max-w-7xl mx-auto px-4 border-t border-zinc-900">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl font-black uppercase tracking-wide">Standard Rates</h2>
+            <p class="text-zinc-500 text-xs mt-1">Flat pricing per vehicle segment type</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="border border-zinc-800 bg-zinc-950 p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-black uppercase">Express Clean</h3>
+                    <div class="text-2xl font-black mt-2">₱250 <span class="text-zinc-500 text-xs font-normal">/ single wash</span></div>
+                    <p class="text-zinc-400 text-xs mt-4 font-light leading-relaxed">Basic foam soak application, under-chassis high-pressure rinse, and rapid air jet tunnel drying process.</p>
+                </div>
+                <button @click="bookingModal = true" class="mt-6 w-full border border-zinc-700 hover:border-white py-2 text-xs uppercase font-bold tracking-wider">Select Pack</button>
+            </div>
+
+            <div class="border-2 border-white bg-black p-6 flex flex-col justify-between relative shadow-xl">
+                <span class="absolute -top-3 left-6 bg-white text-black text-[9px] font-black uppercase px-2 py-0.5 tracking-wider">Most Selected</span>
+                <div>
+                    <h3 class="text-lg font-black uppercase">Caspa Extreme</h3>
+                    <div class="text-2xl font-black mt-2">₱650 <span class="text-zinc-500 text-xs font-normal">/ single wash</span></div>
+                    <p class="text-zinc-300 text-xs mt-4 font-light leading-relaxed">Double foam snow blanket cannon, premium hand-applied triple polymer ceramic sealant coat, high gloss deep rim polish, and cabin dash extraction vacuum treatment.</p>
+                </div>
+                <button @click="bookingModal = true" class="mt-6 w-full bg-white text-black py-2 text-xs uppercase font-black tracking-wider hover:bg-zinc-200">Select Pack</button>
+            </div>
+
+            <div class="border border-zinc-800 bg-zinc-950 p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-black uppercase">Full Showroom</h3>
+                    <div class="text-2xl font-black mt-2">₱1,200 <span class="text-zinc-500 text-xs font-normal">/ single wash</span></div>
+                    <p class="text-zinc-400 text-xs mt-4 font-light leading-relaxed">Full structural surface protection package, deep carpet steam stain extraction, interior conditioning, and precision gloss hand towel finish verification.</p>
+                </div>
+                <button @click="bookingModal = true" class="mt-6 w-full border border-zinc-700 hover:border-white py-2 text-xs uppercase font-bold tracking-wider">Select Pack</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOS COMPONENT -->
+    <section id="promos" class="py-16 bg-zinc-950 border-t border-b border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Limited Offers</span>
+                <h2 class="text-2xl font-black uppercase tracking-wide mt-1">Active Hot Promos</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border border-dashed border-zinc-700 bg-black p-6 flex flex-col justify-between items-start space-y-4">
+                    <div>
+                        <span class="bg-red-600 text-white font-black text-[9px] uppercase px-2 py-0.5 tracking-wider">Weekend Special</span>
+                        <h3 class="text-xl font-black uppercase tracking-tight mt-2">Sunday Morning Rush Discount</h3>
+                        <p class="text-zinc-400 text-xs mt-1 font-light">Get a free premium Tire Shine upgrade for any vehicle rolling in between 6:00 AM to 9:00 AM every Sunday.</p>
+                    </div>
+                    <div class="text-xs font-mono text-zinc-500">CODE: <span class="text-white font-bold">SUNDAYSHINE</span></div>
+                </div>
+
+                <div class="border border-dashed border-zinc-700 bg-black p-6 flex flex-col justify-between items-start space-y-4">
+                    <div>
+                        <span class="bg-emerald-600 text-white font-black text-[9px] uppercase px-2 py-0.5 tracking-wider">Grab Deal</span>
+                        <h3 class="text-xl font-black uppercase tracking-tight mt-2">First-Time Customer Bundle</h3>
+                        <p class="text-zinc-400 text-xs mt-1 font-light">New to CASPA EXTREME? Take flat ₱100 off your initial booking on our signature tier wash menu options.</p>
+                    </div>
+                    <div class="text-xs font-mono text-zinc-500">CODE: <span class="text-white font-bold">CASPA1ST</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNLIMITED CLUB SUBSCRIPTION PORTAL -->
+    <section id="club" class="py-16 text-center" x-data="{ cycle: 'monthly' }">
+        <div class="max-w-md mx-auto px-4">
+            <h2 class="text-2xl font-black uppercase tracking-wide">Unlimited Wash Club</h2>
+            <p class="text-zinc-500 text-xs mt-2 mb-6">Drive through as often as you want for one flat rate.</p>
+            
+            <div class="inline-flex bg-zinc-950 border border-zinc-800 p-1 mb-6">
+                <button @click="cycle = 'monthly'" :class="cycle === 'monthly' ? 'bg-white text-black' : 'text-zinc-400'" class="px-3 py-1 text-xs font-bold uppercase tracking-wider">Monthly Pass</button>
+                <button @click="cycle = 'annual'" :class="cycle === 'annual' ? 'bg-white text-black' : 'text-zinc-400'" class="px-3 py-1 text-xs font-bold uppercase tracking-wider">Annual Pass</button>
+            </div>
+
+            <div class="bg-zinc-950 border border-zinc-800 p-6 text-left space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Unlimited Extreme Tier</span>
+                    <span class="text-3xl font-black" x-text="cycle === 'monthly' ? '₱1,499/mo' : '₱14,990/yr'">₱1,499/mo</span>
+                </div>
+                <div class="text-xs text-zinc-500 space-y-1 font-light">
+                    <div>✓ Wash 1 vehicle every day</div>
+                    <div>✓ Automated barcode scanner gate access lane</div>
+                    <div>✓ No contractual minimums, pause whenever needed</div>
+                </div>
+                <button @click="bookingModal = true" class="w-full bg-white text-black py-2.5 text-xs font-black uppercase tracking-wider">Join Club Membership</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⚡ CONTACT US SECTION WITH LIVE INTERACTIVE GOOGLE MAPS EMBED -->
+    <section id="contact" class="py-16 bg-zinc-950 border-t border-zinc-900">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Left Side: Address Details & Live Google Map -->
+                <div class="space-y-6">
+                    <div>
+                        <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Find Us On The Map</span>
+                        <h2 class="text-3xl font-black uppercase tracking-tight mt-1">Our Location</h2>
+                    </div>
+
+                    <!-- 🗺️ Google Maps Live Embed Frame targeted at your exact link coordinates -->
+                    <div class="w-full h-64 bg-zinc-900 border border-zinc-800 overflow-hidden relative">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3851.4722743976517!2d120.5712172!3d15.1323864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3396f3a2baf0a3db%3A0xdbc200611fe6d55c!2sCASPA%20EXTREME!5e0!3m2!1sen!2sph!4v1779707339202!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <div class="text-zinc-500 font-bold uppercase tracking-wider">📍 Address Location</div>
+                            <div class="text-zinc-300 mt-0.5">CASPA EXTREME, Angeles City / Mabalacat, Pampanga, Philippines</div>
+                        </div>
+                        <div>
+                            <div class="text-zinc-500 font-bold uppercase tracking-wider">⏰ Operational Hours</div>
+                            <div class="text-zinc-300 mt-0.5">Mon – Sun: 6:00 AM – 10:00 PM</div>
+                        </div>
+                        <div>
+                            <div class="text-zinc-500 font-bold uppercase tracking-wider">📞 Phone Hotlines</div>
+                            <div class="text-zinc-300 mt-0.5">+63 917-123-4567 / (045) 888-9999</div>
+                        </div>
+                        <div>
+                            <div class="text-zinc-500 font-bold uppercase tracking-wider">🗺️ Navigation Hub</div>
+                            <a href="https://www.google.com/maps/place/CASPA+EXTREME/@15.1323864,120.5712172,17z/" target="_blank" class="text-white underline mt-0.5 block hover:text-zinc-300">Open directly inside Google Maps App →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Contact Form Interface -->
+                <form @submit.prevent="alert('Message sent successfully.');" class="space-y-4 bg-black border border-zinc-800 p-6">
+                    <div>
+                        <h3 class="text-lg font-black uppercase tracking-wider">Send Inquiries</h3>
+                        <p class="text-zinc-500 text-xs font-light mt-1">Drop a message regarding custom booking constraints or group deals.</p>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Full Name</label>
+                        <input type="text" required class="w-full bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Mobile Number / Email</label>
+                        <input type="text" required class="w-full bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Your Message</label>
+                        <textarea rows="4" required class="w-full bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-white"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-white text-black font-bold uppercase tracking-widest text-xs py-3 hover:bg-zinc-200 transition-all">
+                        Send Message Detail
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER FRAME -->
+    <footer class="py-8 text-center text-[10px] text-zinc-600 tracking-widest uppercase bg-black">
+        &copy; 2026 CASPA EXTREME MVP FRAMEWORK PORTAL.
+    </footer>
+
+    <!-- DYNAMIC BOOKING UPGRADE OVERLAY MODAL -->
+    <div x-show="bookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs" style="display: none;">
+        <div @click.away="bookingModal = false" class="bg-zinc-950 border border-zinc-800 max-w-sm w-full p-6 space-y-4">
+            <div class="text-center space-y-1">
+                <span class="bg-white text-black font-black text-[9px] uppercase px-1.5 py-0.5">LAUNCHING SOON</span>
+                <h3 class="text-xl font-black uppercase tracking-wider pt-2">Automated By Booking</h3>
+                <p class="text-zinc-400 text-xs font-light">We are engineering a fast real-time slot selection grid.</p>
+            </div>
+            
+
+            <button @click="bookingModal = false" class="w-full text-center text-zinc-500 hover:text-white text-[10px] font-bold uppercase tracking-wider underline">Close Window</button>
+        </div>
+    </div>
+
+</body>
+</html>
